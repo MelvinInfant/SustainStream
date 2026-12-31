@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>SUPG-IT Threshold Explorer (Sampling)</title>
+<style>
+:root{--bg:#fff;--panel:#fff;--panel-2:#fff;--border:#d8dbe0;--text:#1b1e23;--muted:#6b7280;--proxy:#d1382b;--oracle:#1f9d55;--rec:#ff8c00;--prec:#2e8b57;--cost:#4b5563;--grid:rgba(0,0,0,.08);--halo:#fff}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{background:var(--bg);color:var(--text);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;min-height:100vh}
+h1,h2{font-family:ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif}
+header{padding:28px 32px 20px;border-bottom:1px solid var(--border)}
+header h1{margin:0 0 6px;font-size:22px;font-weight:600}
+header p{margin:0;color:var(--muted);font-size:13px;max-width:720px;line-height:1.5}
+.layout{display:grid;grid-template-columns:300px 1fr;align-items:start}
+@media(max-width:880px){.layout{grid-template-columns:1fr}.controls{border-right:0!important}}
+.controls{padding:24px;border-right:1px solid var(--border)}
+.cg{margin-bottom:20px}
+.cg.target{padding:14px;background:var(--panel-2);border:1px solid var(--border);border-radius:6px}
+.cg label{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:6px}
+.readout{color:var(--text);font-weight:600}
+.sw{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+input[type=range]{width:100%;accent-color:var(--text)}
+input[type=number]{width:100%;background:var(--panel-2);border:1px solid var(--border);color:var(--text);font-family:inherit;font-size:13px;padding:6px 8px;border-radius:4px;margin-top:6px}
+.status{margin-top:24px;padding:14px;background:var(--panel-2);border:1px solid var(--border);border-radius:6px;font-size:12px;color:var(--muted);line-height:1.6}
+.status b{color:var(--text)}
+main{padding:24px 32px;min-width:0}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:18px 20px 14px;margin-bottom:22px}
+.panel h2{font-size:14px;font-weight:600;margin:0 0 2px}
+.sub{color:var(--muted);font-size:12px;margin:0 0 12px;line-height:1.5}
+.legend{display:flex;flex-wrap:wrap;gap:18px;font-size:11px;color:var(--muted);margin-bottom:6px}
+.legend span{display:flex;align-items:center;gap:6px}
+.line{width:16px;height:0;border-top:2px solid}
+.dot{width:8px;height:8px;border-radius:50%}
+svg{display:block;width:100%;height:auto}
+.gl{stroke:var(--grid);stroke-width:1}
+.ax{fill:var(--muted);font-size:10px;font-family:ui-monospace,monospace}
+table{width:100%;border-collapse:collapse;font-size:11px}th,td{padding:3px 8px;text-align:right;border-bottom:1px solid var(--border)}th{position:sticky;top:0;background:var(--panel-2)}
+button{width:100%;margin-top:6px;padding:7px;background:var(--panel-2);border:1px solid var(--border);color:var(--text);font-family:inherit;font-size:12px;border-radius:4px;cursor:pointer}button:hover{background:#f0f0f0}
+</style>
+</head>
+<body>
+<header>
+  <h1>SUPG-IT Threshold Explorer (Sampling)</h1>
+  <p>Two models: a cheap proxy and an oracle. N rows get a random confidence distribution (different every draw). S rows are sampled with importance weights (&prop; &radic;confidence, mixed with uniform), and the oracle labels only those S. <b>&tau;_low</b>: scan the sample from the lowest confidence up while weighted recall meets its corrected target. <b>&tau;_high</b>: scan from the highest confidence down while the precision lower bound (&delta; split over the unique sample confidences) meets T_P. Above &tau;_high the proxy accepts, below &tau;_low it rejects, in between the oracle is called.</p>
+</header>
+<div class="layout">
+<aside class="controls">
+  <div class="cg target"><label><span><span class="sw" style="background:var(--prec)"></span>Target precision T_P %</span><span class="readout" id="tpV">90</span></label>
+    <input type="range" id="tp" min="1" max="100" value="90"><input type="number" id="tpN" min="1" max="100" value="90"></div>
+  <div class="cg target"><label><span><span class="sw" style="background:var(--rec)"></span>Target recall T_R %</span><span class="readout" id="trV">90</span></label>
+    <input type="range" id="tr" min="1" max="100" value="90"><input type="number" id="trN" min="1" max="100" value="90"></div>
+  <div class="cg"><label><span><span class="sw" style="background:var(--proxy)"></span>Proxy ones %</span><span class="readout" id="pxV">40</span></label>
+    <input type="range" id="px" min="0" max="100" value="40"><input type="number" id="pxN" min="0" max="100" value="40"></div>
+  <div class="cg"><label><span><span class="sw" style="background:var(--oracle)"></span>Oracle ones %</span><span class="readout" id="orV">20</span></label>
+    <input type="range" id="or" min="0" max="100" value="20"><input type="number" id="orN" min="0" max="100" value="20"></div>
+  <div class="cg"><label><span>FP rate % (oracle ones &rarr; 0)</span><span class="readout" id="fpV">10</span></label>
+    <input type="range" id="fp" min="0" max="100" value="10"><input type="number" id="fpN" min="0" max="100" value="10"></div>
+  <div class="cg"><label><span>FN rate % (proxy zeros &rarr; 1)</span><span class="readout" id="fnV">10</span></label>
+    <input type="range" id="fn" min="0" max="100" value="10"><input type="number" id="fnN" min="0" max="100" value="10"></div>
+  <div class="cg"><label>Sample set size (S)</label><input type="number" id="S" min="5" max="20000" value="100"></div>
+  <div class="cg"><label>Importance mix &eta; (1 = &radic;conf, 0 = uniform)</label><input type="number" id="eta" min="0" max="1" step="0.05" value="0.9"></div>
+  <div class="cg"><label>Sample size (N)</label><input type="number" id="N" min="10" max="20000" value="1000"></div>
+  <div class="cg"><label>Failure prob &delta;</label><input type="number" id="delta" min="0.01" max="0.99" step="0.01" value="0.2"></div>
+  <div class="cg"><label>Seed (random each load)</label><input type="number" id="seed" min="0" value="0"><button id="reroll">New random draw</button></div>
+  <div class="cg"><label><span><span class="sw" style="background:var(--proxy)"></span>Proxy cost / sample</span></label><input type="number" id="cP" min="0" value="5"></div>
+  <div class="cg"><label><span><span class="sw" style="background:var(--oracle)"></span>Oracle cost / sample</span></label><input type="number" id="cO" min="0" value="15"></div>
+  <div class="status" id="status"></div>
+</aside>
+<main>
+  <div class="panel">
+    <h2>Confidence distribution, sampled errors and thresholds</h2>
+    <p class="sub">x = threshold, y = performance. Histogram = all N rows, ticks = the S sampled rows, FP/FN lines come from S only. Recall line is drawn from the lowest confidence up to its first fail; precision bound from the highest confidence down to its first fail. A bound below 0 is drawn at 0 (true value is in the log).</p>
+    <div class="legend">
+      <span><span class="line" style="border-color:var(--rec)"></span>Recall</span>
+      <span><span class="line" style="border-color:var(--prec)"></span>Precision lower bound</span>
+      <span><span class="line" style="border-color:var(--rec);border-top-style:dotted"></span>Recall target</span>
+      <span><span class="line" style="border-color:var(--prec);border-top-style:dotted"></span>T_P</span>
+      <span><span class="line" style="border-color:#c8c8c8"></span>Proxy FP in S</span>
+      <span><span class="line" style="border-color:#ff5fa2"></span>Proxy FN in S</span>
+      <span><span class="line" style="border-color:#333"></span>Sampled rows</span>
+      <span><span class="line" style="border-color:var(--text);border-top-style:dashed"></span>Final thresholds</span>
+    </div>
+    <svg id="perf" viewBox="0 0 900 340"></svg>
+  </div>
+  <div class="panel">
+    <h2>Cumulative cost vs threshold</h2>
+    <p class="sub">Cost over all N rows, sweeping high to low. Proxy runs on every row; the oracle is added for rows between the two thresholds and for the S sampled rows.</p>
+    <div class="legend">
+      <span><span class="line" style="border-color:var(--cost)"></span>Cumulative cost</span>
+      <span><span class="line" style="border-color:var(--prec);border-top-style:dashed"></span>&tau;_high (accept &rarr; oracle)</span>
+      <span><span class="line" style="border-color:var(--rec);border-top-style:dashed"></span>&tau;_low (oracle &rarr; reject)</span>
+    </div>
+    <svg id="cost" viewBox="0 0 900 340"></svg>
+  </div>
+<div class="panel">
+    <h2>Iteration log (<span id="logN">0</span> rows)</h2>
+    <p class="sub">Low: from lowest confidence up, ends at the first fail. High: from highest confidence down, ends at the first fail.</p>
+    <div id="log" style="max-height:280px;overflow:auto"></div>
+  </div>
+</main>
+</div>
+<script>
+// ---------- helpers ----------
+function rng(s){let a=s>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function pick(pool,k,r){const a=pool.slice();k=Math.min(k,a.length);for(let i=0;i<k;i++){const j=i+Math.floor(r()*(a.length-i));[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,k)}
+function lin(a,b,n){return Array.from({length:n},(_,i)=>n===1?a:a+(b-a)*i/(n-1))}
+function mean(z){let s=0;for(const v of z)s+=v;return s/z.length}
+function std(z){const m=mean(z);let s=0;for(const v of z)s+=(v-m)*(v-m);return Math.sqrt(s/(z.length-1))}
+const clip=(v,lo,hi)=>Math.min(hi,Math.max(lo,v));
+
+function gauss(r){let u=0;while(!u)u=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*r())}
+function gam(k,r){if(k<1)return gam(k+1,r)*Math.pow(r()||1e-12,1/k);const d=k-1/3,c=1/Math.sqrt(9*d);for(;;){let x,v;do{x=gauss(r);v=1+c*x}while(v<=0);v=v*v*v;const u=r()||1e-12;if(Math.log(u)<.5*x*x+d-d*v+d*Math.log(v))return d*v}}
+function beta(a,b,r){const x=gam(a,r),y=gam(b,r);return x/(x+y)}
+
+// ---------- data + importance sampling (same mechanics as supg_it_sampling.py) ----------
+function makeData(p){
+  const N=p.N,nPx=Math.floor(N*p.px/100),nOr=Math.floor(N*p.or/100),r=rng(p.seed);
+  const aB=.5+4.5*r(),bB=.5+4.5*r();
+  const raw=Array.from({length:N},()=>clip(beta(aB,bB,r),1e-9,1-1e-9)).sort((x,y)=>y-x);
+  let kk=1;if(nPx>0&&nPx<N)kk=Math.log(.5)/Math.log((raw[nPx-1]+raw[nPx])/2);   // squeeze: exactly nPx rows >= 0.5
+  const score=raw.map(v=>Math.pow(v,kk));
+  const proxy=score.map((_,i)=>i<nPx?1:0), y=score.map((_,i)=>i<nOr?1:0);
+  let baseFP=0,baseFN=0;
+  for(let i=0;i<N;i++){if(proxy[i]&&!y[i])baseFP++;if(!proxy[i]&&y[i])baseFN++}
+  const tpRows=[],tnRows=[];
+  for(let i=0;i<N;i++){if(proxy[i]&&y[i])tpRows.push(i);if(!proxy[i]&&!y[i])tnRows.push(i)}
+  const fp=pick(tpRows,Math.round(p.fp/100*nOr),r); fp.forEach(i=>y[i]=0);
+  const fn=pick(tnRows,Math.round(p.fn/100*(N-nPx)),r); fn.forEach(i=>y[i]=1);
+  // importance sampling: w = eta*sqrt(conf)/sum + (1-eta)/N, S rows without replacement, gamma = (1/N)/w
+  const S=clip(p.S,5,N);let ss=0;for(const v of score)ss+=Math.sqrt(v);
+  const w=score.map(v=>p.eta*Math.sqrt(v)/ss+(1-p.eta)/N);
+  const keys=w.map((wi,i)=>({i,k:Math.log(r()||1e-12)/wi}));keys.sort((u,v)=>v.k-u.k);
+  const idx=keys.slice(0,S).map(o=>o.i).sort((u,v)=>u-v);
+  return{aB,bB,score,proxy,y,baseFP,baseFN,nFP:fp.length,nFN:fn.length,idx,gamma:idx.map(i=>(1/N)/w[i])};
+}
+
+// ---------- SUPG-IT thresholds on the sample set ----------
+function supg(d,p){
+  const idx=d.idx,s=idx.length,a=idx.map(i=>d.score[i]),ys=idx.map(i=>d.y[i]),g=d.gamma;
+  let tot=0;for(let i=0;i<s;i++)tot+=g[i]*ys[i];
+  if(tot===0)return{err:'Sample has no oracle-positive rows. Increase S or oracle ones.'};
+  const nc=new Set(a).size,kb=Math.sqrt(2*Math.log(nc/p.delta)),rec=[],prec=[],lb=[];
+  let cw=0,cy=0;
+  for(let i=0;i<s;i++){cw+=g[i]*ys[i];cy+=ys[i];const pr=cy/(i+1);rec.push(cw/tot);prec.push(pr);lb.push(pr-Math.sqrt(pr*(1-pr)/(i+1))*kb)}
+  const first=t=>{for(let i=0;i<s;i++)if(rec[i]>=t-1e-9)return i;return s-1};
+  const iHat=first(p.tr),gy=ys.map((v,i)=>g[i]*v);
+  const z1=gy.map((v,i)=>i<=iHat?v:0),z2=gy.map((v,i)=>i<=iHat?0:v);
+  const k=Math.sqrt(2*Math.log(2/p.delta))/Math.sqrt(s);
+  const ub=mean(z1)+std(z1)*k,lo=Math.max(mean(z2)-std(z2)*k,0);
+  const tr2=clip(ub+lo>0?ub/(ub+lo):p.tr,p.tr,p.tr+.05);
+  const iLow=first(tr2);
+  let iFail=null;for(let i=0;i<s;i++)if(lb[i]<p.tp){iFail=i;break}
+  const iHigh=iFail===null?s-1:(iFail>0?iFail-1:null);
+  let tauLow=a[iLow],tauHigh=iHigh===null?1.0:a[iHigh],conflict=tauHigh<tauLow;
+  if(conflict){let best=0,bd=1e9;for(let i=0;i<s;i++){const dd=Math.abs(rec[i]/Math.max(prec[i],1e-12)-p.tr/p.tp);if(dd<bd){bd=dd;best=i}}tauLow=tauHigh=a[best]}
+  return{a,ys,rec,prec,lb,tr2,iLow,iHigh,iFail,tauLow,tauHigh,conflict,nc};
+}
+
+// ---------- charts ----------
+const W=900,H=340,PAD={top:12,right:16,bottom:30,left:56},pw=W-PAD.left-PAD.right,ph=H-PAD.top-PAD.bottom;
+function el(t,at){const e=document.createElementNS('http://www.w3.org/2000/svg',t);for(const k in at)e.setAttribute(k,at[k]);return e}
+function draw(id,o){
+  const svg=document.getElementById(id);svg.innerHTML='';const X=o.rev?(v=>PAD.left+((100-v)/100)*pw):(v=>PAD.left+(v/100)*pw);
+  const Y=v=>PAD.top+(1-(v-o.yMin)/((o.yMax-o.yMin)||1))*ph;
+  svg.appendChild(el('line',{x1:PAD.left,x2:PAD.left,y1:PAD.top,y2:H-PAD.bottom,stroke:'var(--muted)','stroke-width':1}));
+  svg.appendChild(el('line',{x1:PAD.left,x2:W-PAD.right,y1:H-PAD.bottom,y2:H-PAD.bottom,stroke:'var(--muted)','stroke-width':1}));
+  o.yTicks.forEach(v=>{const y=Y(v);svg.appendChild(el('line',{x1:PAD.left,x2:W-PAD.right,y1:y,y2:y,class:'gl'}));
+    const t=el('text',{x:PAD.left-8,y:y+3,class:'ax','text-anchor':'end'});t.textContent=o.yFmt(v);svg.appendChild(t)});
+  for(let t=100;t>=0;t-=10){const e=el('text',{x:X(t),y:H-PAD.bottom+16,class:'ax','text-anchor':'middle'});e.textContent=(t/100).toFixed(1);svg.appendChild(e)}
+  const xl=el('text',{x:W/2,y:H-4,class:'ax','text-anchor':'middle'});xl.textContent='confidence threshold \u03C4';svg.appendChild(xl);
+  if(o.area){let d='M'+X(0)+','+Y(0);o.area.forEach(q=>d+=' L'+X(q.x*100).toFixed(1)+','+Y(q.v).toFixed(1));d+=' L'+X(100)+','+Y(0)+'Z';svg.appendChild(el('path',{d,fill:'#9db7e8','fill-opacity':.35}))}
+  (o.vbars||[]).forEach(b=>{let d='';b.xs.forEach(x=>{d+='M'+X(x*100).toFixed(1)+','+Y(0).toFixed(1)+'V'+Y(b.h||1).toFixed(1)});svg.appendChild(el('path',{d,stroke:b.color,'stroke-width':.8,'stroke-opacity':.7,fill:'none'}))});
+  (o.hlines||[]).forEach(h=>{const y=Y(h.v);svg.appendChild(el('line',{x1:PAD.left,x2:W-PAD.right,y1:y,y2:y,stroke:h.color,'stroke-width':1.5,'stroke-dasharray':'5,4'}))});
+  (o.vlines||[]).forEach(v=>{const x=X(v.x*100);svg.appendChild(el('line',{x1:x,x2:x,y1:PAD.top,y2:H-PAD.bottom,stroke:v.color,'stroke-width':1.5,'stroke-dasharray':'4,3'}));
+    const t=el('text',{x:x+(v.left?-4:4),y:PAD.top+(v.dy||10),class:'ax','text-anchor':v.left?'end':'start'});t.textContent=v.label;svg.appendChild(t)});
+  o.series.forEach(s=>{let d='';s.pts.forEach((q,i)=>{d+=(i?'L':'M')+X(q.x*100).toFixed(1)+','+Y(q.v).toFixed(1)+' '});
+    svg.appendChild(el('path',{d,fill:'none',stroke:s.color,'stroke-width':2}))});
+  (o.marks||[]).forEach(m=>svg.appendChild(el('circle',{cx:X(m.x*100),cy:Y(m.v),r:4.5,fill:m.color,stroke:'var(--halo)','stroke-width':1.5})));
+  (o.labels||[]).forEach(l=>{const t=el('text',{x:X(l.x*100),y:Math.max(Y(l.v)-10,PAD.top+12),'text-anchor':'middle',fill:l.color,'font-size':11,'font-weight':600,'font-family':'ui-monospace,monospace'});t.textContent=l.text;svg.appendChild(t)});
+}
+
+// ---------- controls ----------
+const $=id=>document.getElementById(id);
+function pair(r,n){const v=$(r+'V');const set=x=>{$(r).value=x;$(r+'N').value=x;if(v)v.textContent=x;update()};
+  $(r).addEventListener('input',()=>set($(r).value));$(r+'N').addEventListener('input',()=>set($(r+'N').value))}
+['tp','tr','px','or','fp','fn'].forEach(pair);
+['N','S','eta','delta','seed','cP','cO'].forEach(id=>$(id).addEventListener('input',update));
+
+function update(){
+  const eta=+$('eta').value;
+  const p={tp:+$('tp').value/100,tr:+$('tr').value/100,px:+$('px').value,or:+$('or').value,fp:+$('fp').value,fn:+$('fn').value,
+    S:parseInt($('S').value)||100,eta:clip(isNaN(eta)?.9:eta,0,1),N:clip(parseInt($('N').value)||1000,10,20000),
+    delta:clip(+$('delta').value||.2,.01,.99),seed:parseInt($('seed').value)||0,cP:Math.max(0,+$('cP').value||0),cO:Math.max(0,+$('cO').value||0)};
+  const d=makeData(p),s=supg(d,p),st=$('status'),N=p.N;
+  if(s.err){st.innerHTML='<b>'+s.err+'</b>';return}
+  const a=s.a,n=a.length,sc=d.score;
+
+  // performance chart (S only, plus histogram of all N)
+  const fRow=Math.max(s.iLow-1,0),lastH=s.iFail===null?n-1:s.iFail,rPts=[],lPts=[],fpX=[],fnX=[];
+  for(let i=n-1;i>=fRow;i--)rPts.push({x:a[i],v:s.rec[i]});
+  for(let i=0;i<=lastH;i++)lPts.push({x:a[i],v:Math.max(s.lb[i],0)});
+  d.idx.forEach((ri,j)=>{const pr=d.proxy[ri];if(pr&&!s.ys[j])fpX.push(a[j]);else if(!pr&&s.ys[j])fnX.push(a[j])});
+  const hist=new Array(40).fill(0);sc.forEach(v=>hist[Math.min(39,Math.floor(v*40))]++);
+  const hm=Math.max(...hist),area=[];hist.forEach((c,j)=>{area.push({x:j/40,v:.25*c/hm},{x:(j+1)/40,v:.25*c/hm})});
+  const marks=[];
+  if(s.iLow>0)marks.push({x:a[s.iLow-1],v:s.rec[s.iLow-1],color:'#ff8c00'});
+  if(s.iFail!==null)marks.push({x:a[s.iFail],v:Math.max(s.lb[s.iFail],0),color:'#2e8b57'});
+  const hiLbl=s.iHigh===null?'\u03C4_high: none':'\u03C4_high = '+s.tauHigh.toFixed(3);
+  draw('perf',{area,vbars:[{xs:fpX,color:'#c8c8c8'},{xs:fnX,color:'#ff5fa2'},{xs:a,color:'#333',h:.04}],
+    series:[{pts:rPts,color:'#ff8c00'},{pts:lPts,color:'#2e8b57'}],marks,
+    hlines:[{v:s.tr2,color:'#ff8c00'},{v:p.tp,color:'#2e8b57'}],
+    vlines:[{x:s.tauLow,color:'#ff8c00',label:'\u03C4_low = '+s.tauLow.toFixed(3),left:true,dy:ph-8},{x:Math.min(s.tauHigh,1),color:'#2e8b57',label:hiLbl,dy:ph-20,left:true}],
+    yMin:0,yMax:1.05,yTicks:[0,.25,.5,.75,1],yFmt:v=>v.toFixed(2)});
+
+  // cascade on all N rows + cost
+  const smp=new Set(d.idx);
+  let cost=0,unc=0,acc=0,rej=0,calls=0,TP=0,FP=0,FN=0;const cPts=[];
+  for(let i=0;i<N;i++){
+    let pred,rate=p.cP,isU=false;
+    if(sc[i]>=s.tauHigh){pred=1;acc++}
+    else if(sc[i]>=s.tauLow){pred=d.y[i];unc++;isU=true}
+    else{pred=0;rej++}
+    if(smp.has(i)){pred=d.y[i];isU=true}
+    if(isU){rate+=p.cO;calls++}
+    if(pred&&d.y[i])TP++;else if(pred&&!d.y[i])FP++;else if(!pred&&d.y[i])FN++;
+    cost+=rate;cPts.push({x:sc[i],v:cost});
+  }
+  const prc=TP+FP?TP/(TP+FP):0,rcl=TP+FN?TP/(TP+FN):0,f1=prc+rcl?2*prc*rcl/(prc+rcl):0,oracleOnly=N*p.cO;
+  const th=Math.min(s.tauHigh,1),lab=[{x:(1+th)/2,v:cPts[Math.max(0,acc-1)]?.v??0,text:p.cP+'/row',color:'#2e8b57'}];
+  if(unc)lab.push({x:(th+s.tauLow)/2,v:cPts[Math.min(N-1,acc+(unc>>1))].v,text:(p.cP+p.cO)+'/row',color:'#1f9d55'});
+  if(rej)lab.push({x:s.tauLow/2,v:cPts[Math.min(N-1,acc+unc+(rej>>1))].v,text:p.cP+'/row',color:'#ff8c00'});
+  const ymax=Math.max(1,cost);
+  draw('cost',{rev:true,series:[{pts:cPts,color:'var(--cost)'}],
+    vlines:[{x:th,color:'#2e8b57',label:'accept\u2192oracle',dy:14},{x:s.tauLow,color:'#ff8c00',label:'oracle\u2192reject',dy:ph-8}],
+    labels:lab,yMin:0,yMax:ymax,yTicks:[0,1,2,3,4].map(k=>Math.round(ymax*k/4)),yFmt:v=>v.toLocaleString()});
+
+  // status
+  const lo=s.iLow>0?`Lower fails at \u03C4 <b>${a[s.iLow-1].toFixed(4)}</b> (recall ${s.rec[s.iLow-1].toFixed(3)})<br>`:'';
+  const hi=s.iHigh===null?`Higher: no \u03C4 meets the precision bound (best LB ${Math.max(...s.lb).toFixed(3)})<br>`
+    :(s.iHigh<n-1?`Higher fails at \u03C4 <b>${a[s.iHigh+1].toFixed(4)}</b> (precision LB ${s.lb[s.iHigh+1].toFixed(3)})<br>`:'')
+     +`Final \u03C4_high = <b>${s.tauHigh.toFixed(4)}</b> (precision LB ${s.lb[s.iHigh].toFixed(3)})<br>`;
+  st.innerHTML=`<b>N</b> = ${N} &nbsp; <b>S</b> = ${n} &nbsp; <b>&eta;</b> = ${p.eta}<br>`+
+   `<b>seed</b> = ${p.seed} &nbsp; Beta(a=${d.aB.toFixed(2)}, b=${d.bB.toFixed(2)}) squeezed<br>`+
+   `<b>proxy ones</b> = ${d.proxy.reduce((x,y)=>x+y,0)} &nbsp; <b>oracle ones</b> = ${d.y.reduce((x,y)=>x+y,0)} &nbsp; <b>sampled ones</b> = ${s.ys.reduce((x,y)=>x+y,0)}<br>`+
+   `<b>proxy FP</b> = ${d.baseFP} + ${d.nFP} extra &nbsp; <b>FN</b> = ${d.baseFN} + ${d.nFN} extra<br>`+
+   `<b>candidates</b> = ${s.nc} &nbsp; <b>&delta;'</b> = ${p.delta}/${s.nc} = ${(p.delta/s.nc).toFixed(5)}<br><br>`+
+   `Recall target ${(p.tr*100).toFixed(0)}% &rarr; corrected <b>${s.tr2.toFixed(3)}</b><br>`+lo+
+   `Final \u03C4_low = <b>${s.tauLow.toFixed(4)}</b> (recall ${s.rec[s.iLow].toFixed(3)})<br>`+hi+
+   (s.conflict?`<i>\u03C4_high &lt; \u03C4_low: collapsed to one balanced threshold</i><br>`:'')+
+   `<br>accept <b>${acc}</b> &nbsp; oracle <b>${unc}</b> &nbsp; reject <b>${rej}</b> &nbsp; oracle calls <b>${calls}</b><br>`+
+   `cascade (all N) precision <b>${prc.toFixed(3)}</b> recall <b>${rcl.toFixed(3)}</b> F1 <b>${f1.toFixed(3)}</b><br><br>`+
+   `<b>Total cost:</b> ${cost.toLocaleString()}<br><b>Oracle-only cost:</b> ${oracleOnly.toLocaleString()}`+
+   (oracleOnly?` (${((1-cost/oracleOnly)*100).toFixed(1)}% saved)`:'');
+  renderLog(s,a,n,p);
+}
+function renderLog(s,a,n,p){
+  const rows=[],fr=Math.max(s.iLow-1,0),lh=s.iFail===null?n-1:s.iFail;
+  for(let i=n-1;i>=fr;i--)rows.push(['low',a[i],s.rec[i],s.tr2]);
+  for(let i=0;i<=lh;i++)rows.push(['high',a[i],s.lb[i],p.tp]);
+  $('logN').textContent=rows.length;
+  $('log').innerHTML='<table><thead><tr><th>iter</th><th>threshold_name</th><th>threshold</th><th>metric</th><th>target</th></tr></thead><tbody>'+rows.map((r,i)=>`<tr><td>${i+1}</td><td>${r[0]}</td><td>${r[1].toFixed(4)}</td><td>${r[2].toFixed(3)}</td><td>${r[3].toFixed(3)}</td></tr>`).join('')+'</tbody></table>';
+}
+$('reroll').addEventListener('click',()=>{$('seed').value=Math.floor(Math.random()*4294967295);update()});
+$('seed').value=Math.floor(Math.random()*4294967295);
+update();
+</script>
+</body>
+</html>

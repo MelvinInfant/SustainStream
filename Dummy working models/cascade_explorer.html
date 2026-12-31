@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cascade Threshold Explorer</title>
+<style>
+  :root{
+    --bg: #ffffff;
+    --panel: #f7f7f8;
+    --panel-2: #eef0f2;
+    --border: #d8dbe0;
+    --text: #1b1e23;
+    --muted: #6b7280;
+    --small: #d1382b;
+    --med: #3b6fd6;
+    --max: #1f9d55;
+    --target: #1f9d55;
+    --cost: #4b5563;
+  }
+  *{ box-sizing: border-box; }
+  html, body{ margin:0; padding:0; }
+  body{
+    background: var(--bg);
+    color: var(--text);
+    font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+    min-height: 100vh;
+  }
+  h1, h2{
+    font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  }
+  header{
+    padding: 28px 32px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  header h1{
+    margin: 0 0 6px;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+  }
+  header p{
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+    max-width: 680px;
+    line-height: 1.5;
+  }
+  .layout{
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 0;
+    align-items: start;
+  }
+  @media (max-width: 880px){
+    .layout{ grid-template-columns: 1fr; }
+  }
+  .controls{
+    padding: 24px;
+    border-right: 1px solid var(--border);
+  }
+  .control-group{
+    margin-bottom: 22px;
+  }
+  .control-group.target{
+    padding: 14px;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+  }
+  .control-group label{
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .control-group .readout{
+    color: var(--text);
+    font-weight: 600;
+  }
+  .swatch{
+    display:inline-block;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    margin-right: 6px;
+  }
+  input[type=range]{
+    width: 100%;
+    accent-color: var(--text);
+  }
+  .target input[type=range]{ accent-color: var(--target); }
+  input[type=number]{
+    width: 100%;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13px;
+    padding: 6px 8px;
+    border-radius: 4px;
+    margin-top: 6px;
+  }
+  .status{
+    margin-top: 24px;
+    padding: 14px;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .status b{ color: var(--text); }
+  main{
+    padding: 24px 32px;
+  }
+  .panel{
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px 20px 14px;
+    margin-bottom: 22px;
+  }
+  .panel h2{
+    font-size: 14px;
+    font-weight: 600;
+    margin: 0 0 2px;
+  }
+  .panel .sub{
+    color: var(--muted);
+    font-size: 12px;
+    margin: 0 0 12px;
+  }
+  .legend{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .legend span{ display: flex; align-items: center; gap: 6px; }
+  .legend .line{
+    width: 16px; height: 0; border-top: 2px solid;
+  }
+  .legend .dot{
+    width: 8px; height: 8px; border-radius: 50%;
+  }
+  svg{ display: block; width: 100%; height: auto; }
+  .gridline{ stroke: rgba(0,0,0,0.08); stroke-width: 1; }
+  .axis-text{ fill: var(--muted); font-size: 10px; font-family: ui-monospace, monospace; }
+  .vline-label{ fill: var(--muted); font-size: 9px; font-family: ui-monospace, monospace; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Cascade Threshold Explorer</h1>
+  <p>Small model tries first on the growing evaluation band. When its accuracy drops below
+     the target, Med is evaluated on that same threshold; if Med also fails, Max (ground truth)
+     takes over for every threshold from there down to 0. Single run, shown threshold-by-threshold.</p>
+</header>
+
+<div class="layout">
+  <aside class="controls">
+    <div class="control-group target">
+      <label><span><span class="swatch" style="background:var(--target)"></span>Target T</span><span class="readout" id="targetVal">70</span></label>
+      <input type="range" id="target" min="0" max="100" value="70">
+      <input type="number" id="targetNum" min="0" max="100" value="70">
+    </div>
+    <div class="control-group">
+      <label><span><span class="swatch" style="background:var(--max)"></span>Max ones %</span><span class="readout" id="maxPctVal">20</span></label>
+      <input type="range" id="maxPct" min="0" max="100" value="20">
+      <input type="number" id="maxPctNum" min="0" max="100" value="20">
+    </div>
+    <div class="control-group">
+      <label><span><span class="swatch" style="background:var(--med)"></span>Med ones %</span><span class="readout" id="medPctVal">30</span></label>
+      <input type="range" id="medPct" min="0" max="100" value="30">
+      <input type="number" id="medPctNum" min="0" max="100" value="30">
+    </div>
+    <div class="control-group">
+      <label><span><span class="swatch" style="background:var(--small)"></span>Small ones %</span><span class="readout" id="smallPctVal">50</span></label>
+      <input type="range" id="smallPct" min="0" max="100" value="50">
+      <input type="number" id="smallPctNum" min="0" max="100" value="50">
+    </div>
+    <div class="control-group">
+      <label>Sample size (N)<span class="readout" id="sampleSizeVal">100</span></label>
+      <input type="number" id="sampleSize" min="10" max="1000000" value="100">
+    </div>
+    <div class="control-group">
+      <label><span><span class="swatch" style="background:var(--small)"></span>Small cost / sample</span></label>
+      <input type="number" id="costSmall" min="0" max="10000" value="5">
+    </div>
+    <div class="control-group">
+      <label><span><span class="swatch" style="background:var(--med)"></span>Med cost / sample</span></label>
+      <input type="number" id="costMed" min="0" max="10000" value="10">
+    </div>
+    <div class="control-group">
+      <label><span><span class="swatch" style="background:var(--max)"></span>Max cost / sample</span></label>
+      <input type="number" id="costMax" min="0" max="10000" value="15">
+    </div>
+
+    <div class="status" id="statusBox">Adjust a control to run the simulation.</div>
+  </aside>
+
+  <main>
+    <div class="panel">
+      <h2>Performance vs threshold</h2>
+      <p class="sub">Accuracy of the active model at each cascade threshold. Dots mark the exact failure points.</p>
+      <div class="legend">
+        <span><span class="line" style="border-color:var(--small)"></span>Small</span>
+        <span><span class="line" style="border-color:var(--med)"></span>Med</span>
+        <span><span class="line" style="border-color:var(--max)"></span>Max (=1.0, ground truth)</span>
+        <span><span class="line" style="border-color:var(--target); border-top-style:dashed"></span>Target T</span>
+        <span><span class="dot" style="background:var(--small)"></span>Small fail point</span>
+        <span><span class="dot" style="background:var(--med)"></span>Med fail point</span>
+      </div>
+      <svg id="perfChart" viewBox="0 0 900 340"></svg>
+    </div>
+
+    <div class="panel">
+      <h2>Cumulative cost vs threshold</h2>
+      <p class="sub">Cost per sample is set in the sidebar. Max is also queried as ground truth whenever small or med is being tested. Dashed verticals mark escalation switches.</p>
+      <div class="legend">
+        <span><span class="line" style="border-color:var(--cost)"></span>Cumulative cost</span>
+        <span><span class="line" style="border-color:var(--small); border-top-style:dashed"></span>Small &rarr; Med switch</span>
+        <span><span class="line" style="border-color:var(--med); border-top-style:dashed"></span>Med &rarr; Max switch</span>
+      </div>
+      <svg id="costChart" viewBox="0 0 900 340"></svg>
+    </div>
+  </main>
+</div>
+
+<script>
+// ============================================================
+// CORE MATH
+// ============================================================
+function onesStart(N, pct){ return N - Math.floor(N * pct / 100); }
+
+function bandAccuracy(bandStart, N, predStart, truthStart){
+  const lo = Math.min(predStart, truthStart), hi = Math.max(predStart, truthStart);
+  const interLo = Math.max(lo, bandStart), interHi = Math.min(hi, N);
+  const mismatch = Math.max(0, interHi - interLo);
+  const bandSize = N - bandStart;
+  return bandSize > 0 ? 1 - mismatch / bandSize : 1;
+}
+
+function onesInBand(bandStart, N, onesStartIdx){
+  return Math.max(0, N - Math.max(bandStart, onesStartIdx));
+}
+
+function cascadeThresholds(){
+  const arr = [];
+  for (let c = 99; c >= 0; c -= 1) arr.push(c);
+  return arr;
+}
+
+// Single combined pass: builds the performance trace (per active model) AND
+// the cumulative cost trace, for ONE target T, across the whole threshold sweep.
+function simulateTrace(N, smallPct, medPct, maxPct, tPct, costSmall, costMed, costMax){
+  const truthStart = onesStart(N, maxPct);
+  const smallStart = onesStart(N, smallPct);
+  const medStart = onesStart(N, medPct);
+  const T = tPct / 100;
+
+  let active = 'small';
+  const smallPts = [], medPts = [], maxPts = [];
+  let smallFail = null, medFail = null;
+  let switchSmallToMed = null, switchMedToMax = null;
+
+  let cost = 0;
+  const costPts = [];
+  let prevBandStart = N;
+
+  for (const cth of cascadeThresholds()){
+    const bandStart = Math.floor(N * cth / 100);
+    const newSamples = prevBandStart - bandStart;
+    prevBandStart = bandStart;
+
+    if (active === 'small'){
+      const acc = bandAccuracy(bandStart, N, smallStart, truthStart);
+      smallPts.push({ cth, v: acc });
+      if (newSamples > 0) cost += newSamples * (costSmall + costMax);
+
+      if (acc < T){
+        const bandSize = N - bandStart;
+        smallFail = { cth, acc, bandSize, truthOnes: onesInBand(bandStart, N, truthStart), modelOnes: onesInBand(bandStart, N, smallStart) };
+        switchSmallToMed = cth;
+        const accMed = bandAccuracy(bandStart, N, medStart, truthStart);
+        medPts.push({ cth, v: accMed });
+        if (newSamples > 0) cost += newSamples * costMed;
+
+        if (accMed < T){
+          medFail = { cth, acc: accMed, bandSize, truthOnes: onesInBand(bandStart, N, truthStart), modelOnes: onesInBand(bandStart, N, medStart) };
+          switchMedToMax = cth;
+          maxPts.push({ cth, v: 1 });
+          active = 'max';
+        } else {
+          active = 'med';
+        }
+      }
+    } else if (active === 'med'){
+      const acc = bandAccuracy(bandStart, N, medStart, truthStart);
+      medPts.push({ cth, v: acc });
+      if (newSamples > 0) cost += newSamples * (costMed + costMax);
+
+      if (acc < T){
+        const bandSize = N - bandStart;
+        medFail = { cth, acc, bandSize, truthOnes: onesInBand(bandStart, N, truthStart), modelOnes: onesInBand(bandStart, N, medStart) };
+        switchMedToMax = cth;
+        maxPts.push({ cth, v: 1 });
+        active = 'max';
+      }
+    } else {
+      maxPts.push({ cth, v: 1 });
+      if (newSamples > 0) cost += newSamples * costMax;
+    }
+
+    costPts.push({ cth, v: cost });
+  }
+
+  return { smallPts, medPts, maxPts, smallFail, medFail, switchSmallToMed, switchMedToMax, costPts, totalCost: cost };
+}
+
+// ============================================================
+// TINY SVG CHART ENGINE (no external libraries)
+// ============================================================
+const W = 900, H = 340;
+const PAD = { top: 12, right: 16, bottom: 30, left: 56 };
+const plotW = W - PAD.left - PAD.right;
+const plotH = H - PAD.top - PAD.bottom;
+
+function xScaleFactory(domainLeft, domainRight){
+  // domain decreases left -> right, e.g. threshold 99 -> 0
+  return (v) => PAD.left + ((domainLeft - v) / (domainLeft - domainRight)) * plotW;
+}
+function yScaleFactory(yMin, yMax){
+  return (v) => PAD.top + (1 - (v - yMin) / (yMax - yMin || 1)) * plotH;
+}
+
+function svgEl(tag, attrs){
+  const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const k in attrs) el.setAttribute(k, attrs[k]);
+  return el;
+}
+
+function pathFromSeries(points, xFn, yFn){
+  let d = '';
+  let drawing = false;
+  for (const p of points){
+    if (p.v === null || p.v === undefined){ drawing = false; continue; }
+    const x = xFn(p.cth), y = yFn(p.v);
+    d += (drawing ? 'L' : 'M') + x.toFixed(2) + ',' + y.toFixed(2) + ' ';
+    drawing = true;
+  }
+  return d.trim();
+}
+
+function niceTicks(max, count){
+  const ticks = [];
+  for (let i = 0; i <= count; i++) ticks.push(Math.round((max * i) / count));
+  return ticks;
+}
+
+function drawChart(svgId, { series = [], markers = [], vlines = [], hline = null,
+                             segmentLabels = [], xDomain, yMin, yMax, yTicks, yFormat, xLabel }){
+  const svg = document.getElementById(svgId);
+  svg.innerHTML = '';
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+
+  const xFn = xScaleFactory(xDomain[0], xDomain[1]);
+  const yFn = yScaleFactory(yMin, yMax);
+
+  // gridlines + y ticks
+  yTicks.forEach(v => {
+    const y = yFn(v);
+    svg.appendChild(svgEl('line', { x1: PAD.left, x2: W - PAD.right, y1: y, y2: y, class: 'gridline' }));
+    const label = svgEl('text', { x: PAD.left - 8, y: y + 3, class: 'axis-text', 'text-anchor': 'end' });
+    label.textContent = yFormat ? yFormat(v) : v;
+    svg.appendChild(label);
+  });
+
+  // x ticks
+  for (let t = xDomain[0]; t >= xDomain[1]; t -= 10){
+    const tt = Math.max(xDomain[1], t);
+    const x = xFn(tt);
+    const label = svgEl('text', { x, y: H - PAD.bottom + 16, class: 'axis-text', 'text-anchor': 'middle' });
+    label.textContent = tt;
+    svg.appendChild(label);
+  }
+  const xAxisLabel = svgEl('text', { x: W / 2, y: H - 4, class: 'axis-text', 'text-anchor': 'middle' });
+  xAxisLabel.textContent = xLabel;
+  svg.appendChild(xAxisLabel);
+
+  // horizontal reference line (e.g. target)
+  if (hline){
+    const y = yFn(hline.v);
+    const line = svgEl('line', { x1: PAD.left, x2: W - PAD.right, y1: y, y2: y,
+                                  stroke: hline.color, 'stroke-width': 1.5 });
+    if (hline.dash) line.setAttribute('stroke-dasharray', hline.dash);
+    svg.appendChild(line);
+  }
+
+  // vertical reference lines (e.g. escalation switch points)
+  vlines.forEach(vl => {
+    const x = xFn(vl.cth);
+    const line = svgEl('line', { x1: x, x2: x, y1: PAD.top, y2: H - PAD.bottom,
+                                  stroke: vl.color, 'stroke-width': 1.5 });
+    if (vl.dash) line.setAttribute('stroke-dasharray', vl.dash);
+    svg.appendChild(line);
+    if (vl.label){
+      const t = svgEl('text', { x: x + 4, y: PAD.top + 10, class: 'vline-label' });
+      t.textContent = vl.label;
+      svg.appendChild(t);
+    }
+  });
+
+  // series lines
+  series.forEach(s => {
+    const d = pathFromSeries(s.points, xFn, yFn);
+    if (d){
+      const path = svgEl('path', { d, fill: 'none', stroke: s.color, 'stroke-width': 2 });
+      if (s.dash) path.setAttribute('stroke-dasharray', s.dash);
+      svg.appendChild(path);
+    }
+  });
+
+  // failure markers (drawn last so they sit on top of everything)
+  markers.forEach(m => {
+    svg.appendChild(svgEl('circle', {
+      cx: xFn(m.cth), cy: yFn(m.v), r: 4, fill: m.color, stroke: '#ffffff', 'stroke-width': 1.5,
+    }));
+  });
+
+  // segment rate labels (e.g. "20/sample" above a cost section)
+  segmentLabels.forEach(lbl => {
+    const x = xFn(lbl.cth), y = yFn(lbl.v) - 10;
+    const text = svgEl('text', { x, y, 'text-anchor': 'middle', fill: lbl.color,
+                                  'font-size': '11', 'font-weight': '600',
+                                  'font-family': 'ui-monospace, monospace' });
+    text.textContent = lbl.text;
+    svg.appendChild(text);
+  });
+}
+
+// ============================================================
+// WIRE UP CONTROLS
+// ============================================================
+const target = document.getElementById('target');
+const targetNum = document.getElementById('targetNum');
+const maxPct = document.getElementById('maxPct');
+const medPct = document.getElementById('medPct');
+const smallPct = document.getElementById('smallPct');
+const maxPctNum = document.getElementById('maxPctNum');
+const medPctNum = document.getElementById('medPctNum');
+const smallPctNum = document.getElementById('smallPctNum');
+const sampleSize = document.getElementById('sampleSize');
+const costSmall = document.getElementById('costSmall');
+const costMed = document.getElementById('costMed');
+const costMax = document.getElementById('costMax');
+
+function syncPair(range, num, readoutId){
+  const readout = document.getElementById(readoutId);
+  range.addEventListener('input', () => { num.value = range.value; readout.textContent = range.value; update(); });
+  num.addEventListener('input', () => { range.value = num.value; readout.textContent = num.value; update(); });
+}
+syncPair(target, targetNum, 'targetVal');
+syncPair(maxPct, maxPctNum, 'maxPctVal');
+syncPair(medPct, medPctNum, 'medPctVal');
+syncPair(smallPct, smallPctNum, 'smallPctVal');
+sampleSize.addEventListener('input', () => {
+  document.getElementById('sampleSizeVal').textContent = sampleSize.value;
+  update();
+});
+[costSmall, costMed, costMax].forEach(el => el.addEventListener('input', update));
+
+function update(){
+  const N = Math.max(10, parseInt(sampleSize.value) || 100);
+  const sPct = parseInt(smallPct.value);
+  const mPct = parseInt(medPct.value);
+  const xPct = parseInt(maxPct.value);
+  const tPct = parseInt(target.value);
+  const cS = Math.max(0, parseFloat(costSmall.value) || 0);
+  const cM = Math.max(0, parseFloat(costMed.value) || 0);
+  const cX = Math.max(0, parseFloat(costMax.value) || 0);
+
+  const r = simulateTrace(N, sPct, mPct, xPct, tPct, cS, cM, cX);
+
+  // ---- performance chart ----
+  const markers = [];
+  if (r.smallFail) markers.push({ cth: r.smallFail.cth, v: r.smallFail.acc, color: '#d1382b' });
+  if (r.medFail) markers.push({ cth: r.medFail.cth, v: r.medFail.acc, color: '#3b6fd6' });
+
+  drawChart('perfChart', {
+    series: [
+      { points: r.smallPts, color: '#d1382b' },
+      { points: r.medPts, color: '#3b6fd6' },
+      { points: r.maxPts, color: '#1f9d55' },
+    ],
+    markers,
+    hline: { v: tPct / 100, color: '#1f9d55', dash: '5,4' },
+    xDomain: [99, 0],
+    yMin: 0, yMax: 1,
+    yTicks: [0, 0.25, 0.5, 0.75, 1.0],
+    yFormat: v => v.toFixed(2),
+    xLabel: 'cascade threshold',
+  });
+
+  // ---- cost chart ----
+  const vlines = [];
+  if (r.switchSmallToMed !== null) vlines.push({ cth: r.switchSmallToMed, color: '#d1382b', dash: '4,3', label: 'small\u2192med' });
+  if (r.switchMedToMax !== null) vlines.push({ cth: r.switchMedToMax, color: '#3b6fd6', dash: '4,3', label: 'med\u2192max' });
+
+  const costAt = (cth) => (r.costPts.find(p => p.cth === cth) || {}).v;
+  const segmentLabels = [];
+
+  const smallEnd = r.switchSmallToMed !== null ? r.switchSmallToMed : 0;
+  const smallMid = Math.round((99 + smallEnd) / 2);
+  segmentLabels.push({ cth: smallMid, v: costAt(smallMid), text: `${cS + cX}/sample`, color: '#d1382b' });
+
+  if (r.switchSmallToMed !== null){
+    const medEnd = r.switchMedToMax !== null ? r.switchMedToMax : 0;
+    const medMid = Math.round((r.switchSmallToMed + medEnd) / 2);
+    segmentLabels.push({ cth: medMid, v: costAt(medMid), text: `${cM + cX}/sample`, color: '#3b6fd6' });
+  }
+
+  if (r.switchMedToMax !== null){
+    const maxMid = Math.round(r.switchMedToMax / 2);
+    segmentLabels.push({ cth: maxMid, v: costAt(maxMid), text: `${cX}/sample`, color: '#1f9d55' });
+  }
+
+  drawChart('costChart', {
+    series: [{ points: r.costPts, color: '#4b5563' }],
+    vlines,
+    segmentLabels,
+    xDomain: [99, 0],
+    yMin: 0, yMax: Math.max(1, r.totalCost),
+    yTicks: niceTicks(Math.max(1, r.totalCost), 4),
+    xLabel: 'cascade threshold',
+  });
+
+  // ---- status ----
+  document.getElementById('statusBox').innerHTML =
+    `<b>N</b> = ${N} &nbsp; <b>T</b> = ${tPct}%<br>` +
+    `<b>small/med/max</b> = ${sPct}% / ${mPct}% / ${xPct}%<br>` +
+    `<b>cost</b> = ${cS} / ${cM} / ${cX} per sample<br><br>` +
+    (r.smallFail
+      ? `Small fails at threshold <b>${r.smallFail.cth}</b> (acc ${r.smallFail.acc.toFixed(3)})<br>` +
+        `&nbsp;&nbsp;evaluated: <b>${r.smallFail.bandSize}</b> samples ` +
+        `(truth ones: <b>${r.smallFail.truthOnes}</b>, small ones: <b>${r.smallFail.modelOnes}</b>)<br>`
+      : `Small never fails<br>`) +
+    (r.medFail
+      ? `Med fails at threshold <b>${r.medFail.cth}</b> (acc ${r.medFail.acc.toFixed(3)})<br>` +
+        `&nbsp;&nbsp;evaluated: <b>${r.medFail.bandSize}</b> samples ` +
+        `(truth ones: <b>${r.medFail.truthOnes}</b>, med ones: <b>${r.medFail.modelOnes}</b>)<br>`
+      : (r.smallFail ? `Med never fails (holds to 0)<br>` : ``)) +
+    `<br><b>Total cost:</b> ${r.totalCost.toLocaleString()}`;
+}
+
+update();
+</script>
+</body>
+</html>
