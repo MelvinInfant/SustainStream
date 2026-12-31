@@ -1,0 +1,637 @@
+sample_id,text,pred_label,confidence,true_logprob,true_label
+1666627,"Review:
+
+
+Does this review express a positive sentiment? Answer:",0,0.08499855430546212,-2.465121030807495,1
+1821553,"Review:
+no
+
+Does this review express a positive sentiment? Answer:",0,0.04738006858332415,-3.049553632736206,0
+189489,"Review:
++++
+
+Does this review express a positive sentiment? Answer:",0,0.08499539298766366,-2.465158224105835,1
+2117012,"Review:
+dont
+
+Does this review express a positive sentiment? Answer:",0,0.004068430400416878,-5.50449800491333,0
+1154533,"Review:
+10/10
+
+Does this review express a positive sentiment? Answer:",1,0.9885968414125929,-0.011468673124909401,1
+1606097,"Review:
+goated
+
+Does this review express a positive sentiment? Answer:",0,0.0850423790365433,-2.4646055698394775,1
+1519047,"Review:
+XDDDDD
+
+
+Does this review express a positive sentiment? Answer:",0,0.08502719390573313,-2.4647841453552246,1
+1530344,"Review:
+nice game
+
+Does this review express a positive sentiment? Answer:",0,0.08502060574058613,-2.4648616313934326,1
+575900,"Review:
+solid game
+
+Does this review express a positive sentiment? Answer:",0,0.025933003739376764,-3.6522388458251953,1
+1692957,"Review:
+game sucks.
+
+Does this review express a positive sentiment? Answer:",0,0.001168515854442803,-6.752020835876465,1
+379739,"Review:
+FUCKASS APP
+
+Does this review express a positive sentiment? Answer:",0,0.0016993238322914484,-6.3775248527526855,1
+134569,"Review:
+bad bad game
+
+Does this review express a positive sentiment? Answer:",0,0.001168733736739247,-6.751834392547607,0
+763371,"Review:
+super cute :)
+
+Does this review express a positive sentiment? Answer:",0,0.40685477885095217,-0.8992989659309387,1
+727831,"Review:
+I like the game
+
+Does this review express a positive sentiment? Answer:",0,0.07580324612027195,-2.5796141624450684,1
+1719821,"Review:
+Great classic!
+
+
+Does this review express a positive sentiment? Answer:",1,0.7052651739340094,-0.3491814136505127,1
+1468537,"Review:
+A solid rougelike
+
+Does this review express a positive sentiment? Answer:",0,0.10658876565620806,-2.2387771606445312,1
+528732,"Review:
+not worth the price
+
+Does this review express a positive sentiment? Answer:",0,0.0011686668631716865,-6.751891613006592,0
+1504218,"Review:
+back side Foxy story
+
+Does this review express a positive sentiment? Answer:",0,0.014054314887463094,-4.264825820922852,1
+717195,"Review:
+ADD ENGLISH CLIENT PLSSS
+
+Does this review express a positive sentiment? Answer:",0,0.012424103822681864,-4.388116836547852,0
+782171,"Review:
+fun indie game+decent devs
+
+Does this review express a positive sentiment? Answer:",0,0.060025923933999,-2.812978744506836,1
+2164809,"Review:
+not-so-advanced wars.
+game gud.
+
+Does this review express a positive sentiment? Answer:",0,0.08497128167604998,-2.465441942214966,1
+116398,"Review:
+Pretty Bad. Not well thought out
+
+Does this review express a positive sentiment? Answer:",0,0.0024705876632477044,-6.003299236297607,0
+2235709,"Review:
+drin~n~n~n~n~n~n~n~n~n~n~m daddy
+
+Does this review express a positive sentiment? Answer:",0,0.020312870329273345,-3.896500587463379,1
+1041805,"Review:
+who needs poe2 is you can have this?
+
+Does this review express a positive sentiment? Answer:",0,0.1477776951738681,-1.912046194076538,1
+809101,"Review:
+It's not a MMO, it's a bootlegged honeyselect.
+
+Does this review express a positive sentiment? Answer:",0,0.014043141030251007,-4.265621185302734,0
+683916,"Review:
+The games and some pics have a bug
+but
+WHO CARE!
+
+Does this review express a positive sentiment? Answer:",0,0.041987134189939455,-3.1703920364379883,1
+1076184,"Review:
+Who wouldn't want to spend the night with a beautiful nurse
+
+Does this review express a positive sentiment? Answer:",0,0.04201623482029177,-3.169699192047119,1
+918681,"Review:
+Classic, simple to play; but, requires sophistication to win
+
+Does this review express a positive sentiment? Answer:",0,0.03305560887695858,-3.4095640182495117,1
+593101,"Review:
+so funny actually had me laughing audibly at the dad character
+
+Does this review express a positive sentiment? Answer:",0,0.2445399534762197,-1.4083765745162964,1
+1381345,"Review:
+A really fun experience so far, it gives me Final Fantasy vibes
+
+Does this review express a positive sentiment? Answer:",0,0.34805267544708457,-1.0554014444351196,1
+345759,"Review:
+Pretty good horror game. Got tedious near the end but still decent.
+
+Does this review express a positive sentiment? Answer:",0,0.017958427801719776,-4.01969575881958,1
+2147052,"Review:
+Oooh, that is nice, very calming. Cool physics, comforting art style
+
+Does this review express a positive sentiment? Answer:",0,0.13276019604692646,-2.0192108154296875,1
+1522454,"Review:
+I repeated all the exercises from the game. Target practice, payin off!
+
+Does this review express a positive sentiment? Answer:",0,0.20153694584191906,-1.6017825603485107,1
+854213,"Review:
+This can't be better! Multiplayer is awesome fun to play with friends! :)
+
+Does this review express a positive sentiment? Answer:",1,0.8500687884287748,-0.16243800520896912,1
+491889,"Review:
+despite how many times i got jump scared by him.. mr hopp is still my favourite
+
+Does this review express a positive sentiment? Answer:",0,0.06740731770726327,-2.6970016956329346,1
+1667218,"Review:
+Undeniably one of the worst things I've ever installed.
+
+What even is this......
+
+Does this review express a positive sentiment? Answer:",0,0.0019242222232285357,-6.253233432769775,0
+714468,"Review:
+timeline gimmick is more interesting than the story contained within each chapter.
+
+Does this review express a positive sentiment? Answer:",0,0.017961082604091166,-4.019547939300537,0
+1338831,"Review:
+Awesome game, awesome dev. If you like action, roguelike games, this is a must-buy.
+
+Does this review express a positive sentiment? Answer:",0,0.3769009726473643,-0.9757727980613708,1
+1107461,"Review:
+Game Bad #Trash
+SUCK 
+booty
+no buy
+want back money...
+damnnnnnnnnn
+
+#TrashOrTreasure
+
+Does this review express a positive sentiment? Answer:",0,0.02030415970220549,-3.8969295024871826,0
+1630225,"Review:
+20 bucks for PvE in HD? It’s the 2009 game wearing fancy glasses and robbing my wallet.
+
+Does this review express a positive sentiment? Answer:",0,0.007566619441226757,-4.884008884429932,0
+1612732,"Review:
+I recommend only because u can smoke a big joint and enjoy the nature in this game
+6/10
+
+Does this review express a positive sentiment? Answer:",0,0.037234191236000816,-3.290527820587158,1
+669607,"Review:
+They've removed most of the features from the game and ceased support. This game is now dead.
+
+Does this review express a positive sentiment? Answer:",0,0.003169519797021345,-5.754175186157227,0
+1515401,"Review:
+this is a very involving game and a great adventure i would recommend it to everyone who enjoys point and click
+
+Does this review express a positive sentiment? Answer:",0,0.40633634414324277,-0.9005740284919739,1
+792046,"Review:
+Great game if you love FTL. Bugs are patched the day after they are reported and more contents will follow soon.
+
+Does this review express a positive sentiment? Answer:",0,0.16414737551862274,-1.806990623474121,1
+1684238,"Review:
+Game still runs like ass and has been abandoned by the devs in favor of their ""sequel"". Don't buy this game, or Shoppe Keep 2.
+
+Does this review express a positive sentiment? Answer:",0,0.012414995628987648,-4.388850212097168,0
+1901202,"Review:
+These side stories are honestly just shameless little cash grabs, but if you're into everything Grisaia then they're worth a buy.
+
+Does this review express a positive sentiment? Answer:",0,0.05997351024404378,-2.813852310180664,1
+647614,"Review:
+good game to pass time but scabby payments and outrageous prices to buy things to make this a better game lower all prices ingame
+
+Does this review express a positive sentiment? Answer:",0,0.006686241948610098,-5.0077033042907715,0
+257010,"Review:
+You have to use the mouse for EVERYTHING.  There is no option to move the character with any keys.  That's a deal breaker for me.
+
+Does this review express a positive sentiment? Answer:",0,0.005214677475284738,-5.256278038024902,0
+61489,"Review:
+Very unusual and intriguing metroidvania. It has a great sense of style, reminds me of pixars Inside Out, but if we played the evil clown.
+
+Does this review express a positive sentiment? Answer:",0,0.10648825485541394,-2.239720582962036,1
+1953726,"Review:
+It's pretty grindy and some of the levels are a bit annoying to replay, but it's rewarding most of the time. It's a pretty alright Odin-Like.
+
+Does this review express a positive sentiment? Answer:",0,0.059987682028085736,-2.8136160373687744,1
+1175010,"Review:
+The mysterious storyline is captivating and intriguing. The game is perfectly executed, with engaging gameplay. I'm definitely buying the full version.
+
+Does this review express a positive sentiment? Answer:",0,0.22214556223740753,-1.5044224262237549,1
+628260,"Review:
+Plants VS Zombies VS My erection kinda game. Ive completed like 50 hentai games and this one was in the top 5. Only minus point it could contain more tits.
+
+Does this review express a positive sentiment? Answer:",0,0.0021810731109490485,-6.127938270568848,1
+2308951,"Review:
+i think this is almost a good bullet hell game but with several powerups it becomes confusing whats hostile and what isnt, plus the whole rent-a-weapon thing sucks.
+
+Does this review express a positive sentiment? Answer:",0,0.012417588829660119,-4.388641357421875,0
+373776,"Review:
+It's fun, interesting story.
+
+Main problem, only one male choice. =3=
+
+I want to be able to romance Zeno too and have him be the more dominant one in the relationship.
+
+Does this review express a positive sentiment? Answer:",0,0.05328716599652866,-2.9320597648620605,1
+585471,"Review:
+Pretty great for brainstorming. Total fan of these types of things, although I feel like some of the implementations could be cleaner. But the ideas come across just fine. Thanks for this!
+
+Does this review express a positive sentiment? Answer:",0,0.22213499624464683,-1.5044699907302856,1
+1812982,"Review:
+A good game to play, a straightforward yet chilling game. Nothing more nor less. Had a lot of fun playing. Totally recommend, especially in December, if in the mood for a festival, play this
+
+Does this review express a positive sentiment? Answer:",0,0.3476925530629649,-1.0564366579055786,1
+198019,"Review:
+not much more than a toy but as a toy its pretty good. worth the price IMO just for the experience of pretending to be a jedi like you may have done when you were a kid but now with robots to fight
+
+Does this review express a positive sentiment? Answer:",0,0.16411610900535362,-1.8071811199188232,1
+2378437,"Review:
+I wouldn't recommend it in its current state. The original version was better and not so buggy. I hope they fix the game. If you play this game in the 2010's  you will notice the differences and bugs.
+
+Does this review express a positive sentiment? Answer:",0,0.003169222076076921,-5.754269123077393,0
+1386985,"Review:
+I love it, but I've gotten stuck on one of the first puzzles, the museums door lock. I would love to move on with the story but can't figure out how. I'm not much of a gamer, probably no fault of the games.
+
+Does this review express a positive sentiment? Answer:",0,0.017959481111826794,-4.019637107849121,1
+700310,"Review:
+Saikoroshi is the only one of the three scenarios I felt was worth reading. The other two just seemed annoying and unfunny. If you bought the bundle, at least read Saikoroshi, as it has a decent moral dilemma that's explored.
+
+Does this review express a positive sentiment? Answer:",0,0.04730212060306347,-3.0512001514434814,1
+1653771,"Review:
+trying it without any expectation, but eventually love it.
+love the art, love how the story makes the repetition not felt so repetitive. the way the world interacts each time with the characters.
+
+it's Hades but side scrolling beat-em-up.
+
+Does this review express a positive sentiment? Answer:",0,0.20116135187356257,-1.6036479473114014,1
+2042246,"Review:
+I don't agree with the bad reviews.  I enjoyed the game and esp. the story,  The story enhanced all aspects for that's what i like about most games.  A variety of puzzles and hidden object tasks.  If you like these you will like this game.
+
+Does this review express a positive sentiment? Answer:",0,0.09508521344481365,-2.3529818058013916,1
+1734924,"Review:
+Went in for a by the book sci fi fps, and stumbled upon one of the most creative fps of its generation. Prey has an impeccable level design, because it toys a lot with portals and gravity logic. What a gem. I wish it was still available on Steam
+
+Does this review express a positive sentiment? Answer:",0,0.4677614115503561,-0.7597969174385071,1
+411082,"Review:
+fun for the first 5 hours then the combat get repetitive kinda.the stat on stamina its like,why is stamina even there if you gonna make it that easy after 5 points put into it. the game starts with the hero carrying the maps. deeper on the tower carry the maps.
+
+Does this review express a positive sentiment? Answer:",0,0.01404206966448711,-4.265697479248047,1
+1193534,"Review:
+Got a cat here. Friends passing by can touch her and click Like to pet her once. Award for good luck, Take My Points for infinite pets :)
+⠀⠀⠀⠀⠀⠀⠀⠀⠀ ＿＿
+　　　　　／＞　　フ
+　　　　　| 　_　 _ l
+　 　　　／` ミ＿xノ
+　　 　 /　　　 　 |
+　　　 /　 ヽ　　 ﾉ
+　 　 │　　|　|　|
+　／￣|　　 |　|　|
+　| (￣ヽ＿_ヽ_)__)
+　＼二つ..
+
+Does this review express a positive sentiment? Answer:",0,0.13273202831292413,-2.019423007965088,1
+1148406,"Review:
+It is hard to fine a game in this series better than Strive or Xrd and there still isnt HOWEVER this one is funny plays kinda like core, but with 4 players, teams, have to actually choose the way you face. as a serious fighting game screw this game as a funny game to show Guilty Gear fans its funny all right
+
+Does this review express a positive sentiment? Answer:",0,0.10612548459607597,-2.243133068084717,1
+1870362,"Review:
+I like too much this game and his Tim Burton's style.
+
+It's not an easy game, makes you think about every situation to get Ian out of the room, and also helps you see in the position of a blind person completely at the mercy of his guide dog.
+
+Totally recommend buying the game, it's a must buy for fans of the indie gendre and.
+
+Does this review express a positive sentiment? Answer:",0,0.2011227712680467,-1.6038397550582886,1
+2460490,"Review:
+I love the old unlight and the unlight world. I'm feel a litlle sad when i see the new battle mode.. the ancient version  of card and gameplay was more understandable..
+It's very hard and frustrating to not understand (even if i have the wiki) so please please make a english version for the european fan community !! Its a pressing problem !
+
+Does this review express a positive sentiment? Answer:",0,0.03303621137301235,-3.4101510047912598,1
+1726988,"Review:
+You're getting a lot for the price you're paying, even without a sale. Decently long and interesting storyline. Large variety of enemies, bosses and weapons to use, though the latter is a bit flawed since the ammo is shared among many gun types. Music is pretty meh but that isn't what you're here for. Overall, a pretty good shooter-platformer.
+
+Does this review express a positive sentiment? Answer:",0,0.10641460210322354,-2.240412473678589,1
+1927700,"Review:
+The game is good and entertaining fun that I keep finding myself returning to. Its really fun to play with my S/O, and we have been doing so off and on throughout the years. I'd recommend it as a party game or a fun activity if you and your partner enjoy gaming but are tired of the standard co-op or multiplayer games couples play. It's competitive and unique.
+
+Does this review express a positive sentiment? Answer:",0,0.4676504035669603,-0.7600342631340027,1
+15394,"Review:
+""Bezier masking"" feature -- the main reason I upgraded from 14 -- is poorly implemented, but I`m no longer able to refund, since after using the software for about 50 minutes, Steam registers more than 7 hours.
+That`s because only too late I realised that after closing the application on Steam, it`s mandatory to end ""MovieStudioPlatinum160.exe"" on task manager. Everytime.
+Amazing.
+
+Does this review express a positive sentiment? Answer:",0,0.05331528880629708,-2.931532144546509,0
+836436,"Review:
+Teslagrad has always been one of my favorite games. I have played hundreds of games since Teslagrad and it remains at the top of my mind as a beautifully crafted place brimming with love. Its wordless story and instructions allow the art and puzzle design to shine; it is a first rate puzzle platformer. The remaster is compatible with save files from the original game so you can jump right into the new content if you want.
+
+
+Does this review express a positive sentiment? Answer:",0,0.37680445269450114,-0.9760289192199707,1
+963484,"Review:
+[b] Step 1: ISLANDERS [/b]
+[b] Step 2: inject with bull steroids [/b]
+[b] Step 3: Results. [/b]
+
+The recipe behind the first games quintessential serenity and addictive base building
+has been Re-Forged by the Devs.
+
+we've got;
++ Various QOL improvements
++ More delicious buildings
++ Significantly improved mechanics
++ Upgraded cosy Islands and Visuals
++ Sweet Sweet Boons!
+
+One of my favourite games to unwind with, have to recommend it
+
+
+Does this review express a positive sentiment? Answer:",0,0.32001074020969006,-1.1394007205963135,1
+1428168,"Review:
+
+Better choose Blender for this money you have nice plugins for Blender 
+
+Right now search for Blender Addons:
+- HardOps https://gumroad.com/masterxeon1001
+- SpeedFlow https://gumroad.com/pitiwazou
+- Y.A.N.E https://github.com/fedackb/yavne
+- Capsule https://blenderartists.org/forum/showthread.php?397963-Capsule-1-01-One-Click-Batch-FBX-Exports
+
+Forget about MODO Indie
+Blender has Better Render/No limititation/Its Free/ITs almost same
+
+Does this review express a positive sentiment? Answer:",0,0.3196556245630045,-1.1405110359191895,0
+1850346,"Review:
+the only time i ever used /v/ some anon recommended this game as 2d bloodborne. he wasnt wrong but there are two differences: this game is rough around the edges, however its story and worldbuilding are satisfyinglike no other game ive played. the game takes a few hours to get into but its realy fun when you get the controls and isometric view down.
+
+for those wondering by the way, unfortunately pugware do not sell Waltham dakimakuras.
+
+Does this review express a positive sentiment? Answer:",0,0.2218888370934035,-1.5055787563323975,1
+1547801,"Review:
+I did not like the continuous back and forth for no reason. I understand that metroidvania games have backtrack, but half of the game I found my self lost on what to do and what I item I am missing.
+The end was just a hell-fest of point-perfect platformer. That was not at all in the games rythm and it was just to add an artificial difficulty level for no reason. The moment I finished it i was relieved for not needing to spend more time with it.
+
+Does this review express a positive sentiment? Answer:",0,0.022908833065234654,-3.7762327194213867,0
+1926753,"Review:
+I really wanna like it, but it just runs really bad.
+there was a retopo tool and it is gone now i think ?
+there is a tool to pain in the mesh but it is not clear how it works.
+
+Like, a good foundation its there, but i have had this program for a while and I always try it again to see if it runs well but no, not really.
+
+(Already tweaked all settings to ""optimize"" it and it still runs bad)
+
+gpu: rtx 3060 12gb vram
+cpu: ryzen 5 3600
+ram: 16gb ddr4
+
+Does this review express a positive sentiment? Answer:",0,0.008567743844521858,-4.759750843048096,0
+2506693,"Review:
+even though it's a cooking simulator: all kinds of popular dishes. there's a lot of humor and satire.
+no, man, have you seen those animated inserts?
+However, the guests look way too cartoonish....
+It feels like I need more space.....
+I didn't get any tutorial. i literally found myself immediately ready to put on my apron and start cooking (maybe that was the plan?)
+Either way I don't regret the time spent. it was an unusual experience for me. but please do optimize.....
+
+Does this review express a positive sentiment? Answer:",0,0.09513584921452484,-2.352449417114258,1
+113111,"Review:
+I would've recommended this if there wasn't silence from the developers.
+
+The game was fantastic until I got to Contract 13 the Swimming pool level. Stuck on 37% during the installation of the external insulation blocks. I've finished it but it won't move so I can't plaster the external walls.
+
+I've put a comment on the Steam community page and on Discord but do far but no reply.
+
+I've actually completed the whole game before with no problems but for some reason it seems bugged.
+
+Does this review express a positive sentiment? Answer:",0,0.025921598779208868,-3.6526787281036377,0
+2596329,"Review:
+⣿⣿⡻⠿⣳⠸⢿⡇⢇⣿⡧⢹⠿⣿⣿⣿⣿⣾⣿⡇⣿⣿⣿⣿⡿⡐⣯⠁ ⠄⠄
+⠟⣛⣽⡳⠼⠄⠈⣷⡾⣥⣱⠃⠣⣿⣿⣿⣯⣭⠽⡇⣿⣿⣿⣿⣟⢢⠏⠄ ⠄
+⢠⡿⠶⣮⣝⣿⠄⠄⠈⡥⢭⣥⠅⢌⣽⣿⣻⢶⣭⡿⠿⠜⢿⣿⣿⡿⠁⠄⠄
+⠄⣼⣧⠤⢌⣭⡇⠄⠄⠄⠭⠭⠭⠯⠴⣚⣉⣛⡢⠭⠵⢶⣾⣦⡍⠁⠄⠄⠄⠄
+⠄⣿⣷⣯⣭⡷⠄⠄⢀⣀⠩⠍⢉⣛⣛⠫⢏⣈⣭⣥⣶⣶⣦⣭⣛⠄⠄⠄⠄⠄
+⢀⣿⣿⣿⡿⠃⢀⣴⣿⣿⣿⣎⢩⠌⣡⣶⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣆⠄⠄⠄
+⢸⡿⢟⣽⠎⣰⣿⣿⣿⣿⣿⣿⢀⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣦⠄⠄
+⣰⠯⣾⢅⣼⣿⣿⣿⣿⣿⣿⡇⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡄⠄
+⢰⣄⡉⣼⣿⣿⣿⣿⣿⣿⣿⢸⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣧⠄
+⢯⣌⢹⣿⣿⣿⣿⣿⣿⣿⣿⢸⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠄
+⢸⣇⣽⣿⣿⣿⣿⣿⣿⣿⣿⠸⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠄
+⢸⣟⣧⡻⣿⣿⣿⣿⣿⣿⣿⣧⡻⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠄
+⠈⢹⡧⣿⣸⠿⢿⣿⣿⣿⣿⡿⠗⣈⠻⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡇⠄
+⠄⠘⢷⡳⣾⣷⣶⣶⣶⣶⣶⣾⣿⣿⢀⣶⣶⣶⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⠇⠄
+⠄⠄⠈⣵⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⢸⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠄⠄
+⠄⠄⠄⠸⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠘⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠇⠄⠄
+
+Does this review express a positive sentiment? Answer:",0,0.14791716010155884,-1.9111028909683228,1
+1454799,"Review:
+A true blast from the past. The sweet spot between simulation and arcade - a simcade. The scale is perfect: it take a few seconds to reach cruising altitude, a few seconds to reach your area of operations, and a few more seconds for your enemy encounter. I dealy miss this genre as the only modern simcade i know is a car game, Forza Horizon... 
+
+It's working well on modern machines but please note that you will need 3dfx to properly enjoy the game you remember. There are a few guides on Stem on how to do this.
+
+Does this review express a positive sentiment? Answer:",0,0.14766819652579238,-1.9127874374389648,1
+1548700,"Review:
+I knew instanly I would enjoy I Can't Escape: Darkness. It blends horror and grid based CRPG exploration which are two of my favorite genres. The aren't really any RPG elements to speak of but lots of puzzles and areas to explore. The visual style really reminds me of legend of grimrock with some really nice pixel art graphics. So far, the only real combat is hitting the watching eyes and killing a few rats here and there. Overall a really atmospheric game and some really good puzzles that aren't overly difficult.
+
+Does this review express a positive sentiment? Answer:",0,0.2007035859661981,-1.6059261560440063,1
+1669903,"Review:
+So I like this game a lot. The robots are unique and the gameplay sessions can be set to be longer or shorter (gives better more loot for longer.) There's a bug that I keep encountering with one of the robots. The Jammick ability Friendly Fire gets the game stuck doing nothing and I end up having to surrrender to play more. I still believe I'm pretty early in the game but outside of that I think the game is well made. Haven't played the multiplayer yet. But if that ""little"" thing  could be fix would be awesome :D.
+
+Does this review express a positive sentiment? Answer:",0,0.22198582842366277,-1.5051417350769043,1
+32461,"Review:
+A lot like doom eternal which is funny coz the OG game was a doom clone. There are fodder enemies that infinitely re-spawn until all the big enemies are dead and then they all have hart attacks and die. You can to a fatality on enemies, at the same time getting a hectic power weapon from them. Also guns reload on switching. Great enemy variety, goes from big ogre to jack-in-the-box. Great gun variety. Only 2 bosses, one is really cool and creative, the other sucks. Writing is very silly, like falling off a dragon Lo Wang goes ""I should have brought a parachuuuuuuuuute!!1""
+Fun game.
+
+Does this review express a positive sentiment? Answer:",0,0.2927894162237046,-1.2283016443252563,1
+1624412,"Review:
+Listen, p0rn games usually have pretty shitty gameplay, but people love them for the H-scenes. With this game, I actually enjoyed the gameplay. You have to go around a map and figure out anomalies and purify them. So, basically, if you see something different, you have to call it out and do a quick QTE (Quick-Time Event). I think it's simple and can be beaten in about an hour, but it's fun nonetheless. It's like a 'Where's Waldo?', but with titties and ass.
+
+On the other hand, the H-Scenes are decent, some of my favorite for the genre, but they're also kind of all the same. They aren't the best.
+
+Overall, a 6 out of 10. A decent $5-6 game.
+
+Does this review express a positive sentiment? Answer:",0,0.10647175342810833,-2.239875555038452,1
+1920664,"Review:
+Devs encourage cheating. But they look the other way when you pay them. All the major houses cheat in every world. Their response? just cheat too! every player has multiple accounts even through its against the rules. not only do all the competitive players pay to win, they also have to ally all their fellow cheaters. Players run scripts to monk themselves immediately making it really hard to attack anyone. scripts to auto scout,trade,attack AI beyond the limit of the premium feature I'm talking 24/7 scouts and traders. they have discord bots that ping them when being attacked (huge advantage to people that don't know this exists as its not a feature of the base game). really fun idea of a game. crappy greedy devs milking every drop and 0 attempt to remove cheats. cheats bring them money why remove them!
+
+Does this review express a positive sentiment? Answer:",0,0.05327033499338279,-2.93237566947937,0
+474378,"Review:
+I wish I lived on an island and had never heard of all this metaphysical stuff. I would never come up with or think about shіt like this. I would normally disregard it, but due to the CIA, Jews, and Masons' occult obsessions and actions, there is obviously another level to reality... which is great and all, but it’s even more debilitating when your shіt in the physical realm isn’t together. I have to be afraid of all of these fuсking cults and entities threatening me to do certain things or suffer... it’s crippling.
+
+Is anyone else having this sensation? I'm aware of a higher metaphysical realm, but it's all become a source of confusion and suffering for me. I have to worry about being controlled by demons, the end of the world, whether I'm damned or not, and all sorts of other things that most people don't have to think about.
+
+Does this review express a positive sentiment? Answer:",0,0.008552506542261721,-4.761530876159668,0
+83028,"Review:
+This is a borderline recommend.  This game IS in early access, and it shows.  Not everything has a translation to English, and only the first two worlds are available.  Seriously, when I selected to go to the third world the game basically said it was still under construction.
+
+Nevertheless, what IS available to play and understand is quite good.  The boss battles remind me of the old Mega Man games where the key is to learn the patterns and exploit openings.  The random passive upgrades, random secondary weapons, and randomly generated levels make every run interesting.  If one checks the bestiary, one can see how defeating enemies results in better passives or secondary weapons.  So even if it is a failed run, the benefits reaped from defeating enemies eventually results in easier runs later.
+
+The translated dialogue is humorous and heartfelt at the same time.  The story thus far is engaging.
+
+Does this review express a positive sentiment? Answer:",0,0.14747725255407634,-1.914081335067749,1
+1582392,"Review:
+Fun game overall.  For now it looks like the variable that provides the challenge is time.  Fun for scenarios but not freebuild.  The concept is outstanding and the trade system works very well.  In addition, its fun to work within the trading system.  I would love to see more challenge around logistics by using tankers or oil rigs and having the ability to own fleets of both.  That would introduce an entirely new overhead cost that would be fun the manage not to mention the challenge of seeting routes.  Also, I dont know too much about oil drilling but I have to think there are more specialized buildings.  I would love to see additional buildings.  Employee issues like hiring, firing, assinging duties, shifts, etc...would be interesting.  Again, it would add another level of financial management to the game.  
+
+Again, overall its an outstanding game, fun to play and easy to learn.  It provides enough challege right now to be worth the money.  I anticipate future patch updates or add ons.
+
+Does this review express a positive sentiment? Answer:",0,0.40570533449101454,-0.9021281599998474,1
+1320056,"Review:
+Powiem tak, źle nie jest, dobrze też nie, jest tak średnio. Niestety nie super. Ogólnie gra 7/10, autor dał z siebie całe 30%.
+
+Plusy gry:
+-Polska Gra
+-Satyra
+-Humor (największy +)
+-Nawiązania
+-Styl graficzny jest fajny, unikatowy
+-Zagadki
+Minusy:
+-mało strategiczny system walki (prosty)
+-zamknięty świat
+-liniowa historia, brak wpływu na cokolwiek
+- jedynie 3 klasy postaci (głównej)
+-za krótka gra jak na około 4 dychy
+
+Konstruktywna krytyka ludologa:
+
+Jak na projekt małego studia to spoko, widać że gra czerpie mechaniki walki z South parka 2, robi to średnio. Walka jest za prosta i nie ma dużo opcji. Fabuła jest świetna, szkoda że nie można podejmować żadnych decyzji odnośnie historii. Nie oczekuje decyzji wpływających na główną historię ale byle pierdoły w dialogach już by było czymś. Gra jest za krótka, przeszedłem ją w 7h podejrzewam że da się to zrobić w 5. Dodanie w miarę otwartej mapy do eksploracji n.p South park z jakimiś pobocznymi kuestami już było by czymś. Tak naprawdę jeżeli te rzeczy zostały by zmienione gra była by 10/10.
+
+
+Does this review express a positive sentiment? Answer:",0,0.20149457006327753,-1.6019928455352783,1
+1371102,"Review:
+Shiftlings is a very fun platformer/puzzle game filled with great challenges. You control two funny alien engineers who are attached together by a hose and one is fat and one is tiny. By pressing a button you will transfer the air to the other Alien and he will become inflated. Using that mechanic, you will progress through multiple levels trying to get to the exit after activating some device that turns on the exit's teleporter.
+
+This is very funny! When you switch size it makes a fart noise and there's a show host that comments your good and bad decisions. The color pallette is vivid and the graphics are great. 
+
+The Controls are very easy to get and the more you progress, new mechanics appear that will challenge your brain. There are also leaderboards for each levels to add a little bit of competition with the other players.
+
+The game can be played solo, local Co-op and online co-op. Couch co-op is very fun and will make you laugh a great deal while online co-op can be a bit frustrating if you team up with a random troll that always switch size just to giggle at the fart noise.
+
+ I recommend this game to everyone who loves co-op games, puzzles and quirky humor.
+
+Does this review express a positive sentiment? Answer:",0,0.2216788081404236,-1.5065257549285889,1
+667713,"Review:
+I am not a naive man. Nor am I a child. When I purchased this game, I knew full well that it would be a terrible game - however, I wanted it to live next to Fall Guys in my 100% completed games as a joke. I could not have foreseen at that time just how dreadful this game would be. I have bought and played many meme games, and my expectations are not high - however, I expect to get at least one small bit of enjoyment out of them. To laugh once, to enjoy even a small taste of novel gameplay or art direction, view a singular anime tiddy, or simply to cruise through some relaxing and easy achievements. No such enjoyment was to be found in this game. It is a cold and dull cash grab, designed to capitalize on the popularity of contemporary fads, completely devoid of any creative novelty or merit, with awful gameplay and a non-functional physics system. This game is a boring, frustrating, tedious mess, with a price point at least ten times its true worth. Very rarely do I refund games unless they are non-functional, but in this case I cannot allow such naked and cynical greed to enrich itself out of my wallet. I hope the developers have already spent my $7, and that when I claw it back from them, I send their account into overdraft. Don't support this garbage being on Steam.
+
+Does this review express a positive sentiment? Answer:",0,0.022912787815943664,-3.776060104370117,0
+1967447,"Review:
+This game gave me one of the greatest gaming memories of my childhood. I never actually finished it myself, but i watched my dad complete it multiple times. That didn’t matter to me - I got so much enjoyment simply from exploring and LIVING in its world. I remember being on a family vacation and, instead of enjoying it, i was DAYDREAMING about all the things i’d do in Arcanum once I got back home. And don’t even get me started on what i truly believe is one of the GREATEST gaming soundtracks ever composed. It adds so much to the atmosphere and immersion of the world.
+
+I’m not sure how easy it would be to get into this game nowadays, especially if you don’t have the nostalgia for it. But if you’ve enjoyed any classic CRPGs from that era and haven’t tried Arcanum, you definitely should. It’s a hidden gem -overshadowed by more popular titles like Fallout or Baldur’s Gate, but no less important because of that.
+
+Also, it runs great on the Steam Deck. It just requires a bit of tinkering at first, but after that, it’s smooth sailing.
+
+P.S. The fact that you can just exit the borders of one location and seamlessly (albeit slowly) travel into another without using map travel is as insane today as it was back then. Unnecessary but cool details like that are one of the reasons I keep revisiting older games
+
+Does this review express a positive sentiment? Answer:",0,0.4363734123606749,-0.8292569518089294,1
+1328813,"Review:
+If you love a good story, horror games, cool aesthetics, and unique gameplay features, then White Night is for you.
+
+The game has a chilling atmosphere that is sure to spook you. The gameplay mechanic is very interesting, with darkness being a danger, light being scarce, and light sources being limited.
+
+The game's aesthetic is absolutely gorgeous and the game features some really good music too. The contrasting black and white really helps focus the game on that ""light = good, darkness = bad"" feature. On top of that, the art style is pretty to look at and pleasing on the eye. The voice acting is pretty good too.
+
+The game is not excruciatingly difficult, however it doesn't hold your hand either. As I mentioned, light sources don't appear everywhere, and neither do they last forever. On top of that, sometimes you don't find a lot of them as a stack.
+
+I have to commend the storytelling in this game too, as it is a very story oriented horror game, with interesting lore in the form of pickup-ables.
+
+At times, the game can feel like a walking in the dark simulator with a horror element, and the limited amount of light sources (a.k.a the thing keeping you alive) doesn't allow for too much exploration. However, I don't see this as too much of a downside, since you most likely don't want to stick around the place for too long with all the ghosts!
+
+TLDR; It's a great horror game for anyone who has a liking for puzzles, horror and a good story.
+
+Does this review express a positive sentiment? Answer:",0,0.1820473268024448,-1.7034885883331299,1
+266318,"Review:
+At the time of this review I have 14 hours in the game.  I cannot recommend this game at this time.  The real fun and unique part of the game is that you can take teams from different eras and play them in a season with teams of that season.  I took the 85 bears and played them in this year's football season.  If that has a huge draw for you, then the game might be worth the money.
+The issue with the game is there is no active play, it is really all strategy.  That would be fine if the strategy was deeper.   The problem is the draft/FA/play design/depth charts/rosters are all shallow.  
+If you are looking for a game where you can make meaningful decisions for a football team look someplace else.  
+I will quickly go over the things missing.
+The rosters are not full.  You have to have X or Y of each position and there is no changing players positions or moving guys to other positions.
+The offense play design only allows you grab routes from similar depths.  So you can have deep routes, all intermediate routes or all short routes.  Also the ball gets thrown to the primary receiver ~70% of the time.  
+There is no cap.  There are no contracts.  The game randomly generates a few players to be FAs each year on each team.  The FA go into a draft.  It is very lame and not like anything that resembles football FA.  
+The draft is not terrible.  They allow you to scout 20 players.  You get all the info on the 20 players you scout and zero info on any other player.
+I don't think there is enough strategy in this game.  It offers nothing other than strategy so, I am not sure where the value is.  
+
+
+Does this review express a positive sentiment? Answer:",0,0.015894808484840355,-4.141762733459473,0
+2413059,"Review:
+Honestly this is the first RTS I've just outright hated. The game isn't ""hard"" persay, they make it difficult by BS tactics and poor pathing. An example of a tactic is a level where half your army gets turned into enemies every couple of minutes. So you have to fight yourself, and enemies. Another example of nonsense is the EXTREME cheating by the AI system. You could have an army of 20 units and just be constantly smashed by waves of 15 enemies every 30 seconds to chip away. Once you lose momentum, you minds well restart the level. You could be 1 hour into a level, and lose at the very end from lack of momentum. After 7 hours in, I've only beaten 4 levels, and that's purely because it just isn't built to be fun or fair. If the game was built to give you a fighting chance, at the 7 hour mark I should have beaten 10 levels. And yet, I've lost more than I've won, after an hour of gameplay on a level. I really really wanted to like this, because it has some cool things that haven't been in an RTS in awhile/ever. But it's overshadowed by the fact that more than 50% of my game time, has been an utter waste. The level I'm currently on, I've failed 4 times, no matter the tactic. That's not fun, that's trash. It shouldn't even be a hard level. But for every step you move forwards, the enemy gets 5. Can't even refund because the first couple hours are easy. All the bad mechanics don't come in until after the refund mark. 
+
+CONS:
+- AI heavily unbalanced. You could have them trapped to 1 base with no resources and they'll still make 20 units per minute, when you can't even do that with 4 bases.
+- Pathing is horrible. On every level. You can win a fight, or lose 1, purely based on pathing. 1 unit at a time running into battle single file. 
+- The campaign is 18 levels. 6 levels per race. But it's basically the same 3 levels from different perspectives. Feels ultra lazy.
+- 3 races as usual in an RTS, but 2 of the 3 races are basically the same with different skins.
+
+Here's some beginning gameplay so you can decide for yourselves, but it's before the game starts really cheating.
+
+https://www.youtube.com/watch?v=EKiqPY-xMZY
+
+Does this review express a positive sentiment? Answer:",0,0.033055813785447474,-3.409557819366455,0
+1736165,"Review:
+A nostalgic piece from childhood memory... one of the ""hard"" games I remember as a kid. This game is a bit like a merge of the old ""Chip's Challenge"" and action rpg of the old, revamped to be fully played in mouse, and my guess is it's probably for mobile? Since they completely removed keyboard control (The original version has keyboard). But they do support gamepad now, so probably for console port as well.
+
+The mouse control revamp, isn't that bad, in fact, it makes things a lot easier than the original game imo... but there's still flaws in it, not because of the mouse control itself i guess, but because of the game graphic rescaling. Some part of the game isn't working right so some objects and animation don't align correctly. Probably the game is never meant to be played outside 4:3 ratio back then, and now during revamp they forgot to put that into consideration. But those glitch are minor on their own, but when combined with a mouse only play environment, the problem comes when you need precise control. This especially shows at the Crab jumping stage, the character will get stuck on the back of the crab and keep shaking left and right up and down, making it impossible to click and hold to initiate a jump. Can almost consider that a game breaking bug since we can't continue to play normally and totally require luck to get it to work. (Yes, with luck you can still get off the back of the crab). Also, the crab is moving at a incredibly fast speed, even faster than the character's jumping animation, making the timing to jump on to it abit... off... (Mostly caused by the aspect-ratio change from 4:3 to widescreen and the crab move speed didn't scale correctly)
+But that's probably the only frustration moment I've felt during the whole game play, so it's not a huge problem compare to the rest of the game, which is pretty smooth and fun.
+
+My advice for those who wish to try this game is, use both mouse and gamepad to play, in case of a mouse stuck situation like the crab part, you can always use the gamepad to jump... and you will love the mouse most of the time due to higher accuracy than the gamepad, which is pretty vital for this type of game play.
+
+Other than that, it's a great game. Definitely a classic worth replaying! :3
+
+Does this review express a positive sentiment? Answer:",0,0.29359675670557656,-1.2255480289459229,1
+1519963,"Review:
+Alright I decided to rewrite my review, especially after it got 3 unhelpfuls in one day at complete random, not going to say anything conclusive but I had a tinfoil conspriacy theory devs were putting helpful on their own reviews based on the fact that three accounts have 1 review and 2 are blank other than a few games.  Now im not saying that the devs gave themselves reviews, and liked their own, and then three of them decided to say my review was unhelpful im just giving a little probability.
+
+Anyways it's mostly cause I said something that were immature and realised I could streamline this review a bit. 
+
+Positives
+ - Graphics are decent for indie (If not a bit low on resolution)
+ - Music isn't bad either
+
+Negatives
+ - Lack of options (Starts with default unity launcher, that as far as I see the graphics options dont do anything, and in game is only sound and language, and in short this game basically has none)
+ - Bad controls.  Now im not saying that they're overly complex or anything, it's the opposite.  It's too SIMPLE.  Movement left and right are fine (even if they aren't rebindable) but the jumping which is required to kill anything in the game is garbage.  You can change movement direction mid air, but you have a LOT OF MOMENTUM in mid air, and you cannot just stop your movement you end up changing direction instead.  Which is horrible as you cannot accuratley land/ attack your enemies
+ - Online multiplayer is seemingly dead, I literally show in my upcoming video all the worlds/levels at 0 player count.
+ - No local multiplayer / LAN
+
+Reccomendations to the DarkArts Studios:
+1.  Focus on a story or a campaign or something other than multiplayer, with out it this game deserves to fail.
+2.  In the future develop a game further before release into early access, even with all these levels there's such a lack of good gameplay / deep gameplay, making it not worth while.
+3.  More community involvement; make a community group, run events, giveaways, reward active users.  It doesn't have to be huge just promote it.  Maybe start up a 4 pack at twice the price of regular for some good savings and to expand the community's size and get a bit of word of mouth.
+4.  Have a CLEAR GOAL; currently I see you have a few game modes and maybe powerups coming, what I want is a clear schedule for updates, what updates are being worked on.  This is especially required in early access as it is in active development.
+5.  Try to get some more options for things like graphics; here's some basic reccomendations: Rebindable Keys, Anti Aliasing (Multiple options FXAA MSAA 2x, 4x, 6x, 8x,),  Resolutions standard 16:9, 16:10, 4:3, Fullscreened Windowed/Borderless Windowed
+
+
+https://www.youtube.com/watch?v=_KkHSfY_Pu8
+
+Does this review express a positive sentiment? Answer:",0,0.11917003486130659,-2.127203941345215,0
+1080927,"Review:
+Arguably easily the worst priced set of 'games' on Steam from KH.
+1.5 and 2.5 collection has more content and is cheaper and has multiple fantastic games, while KH3 while i dislike it a modern and newest game in the series.
+2.8 Weirdly Long Name collection has exactly 1 game for 60 euroes, Dream Drop Distance. For 60 euroes i do not think this is a worthy game but its good, i cannot reccomend this collection for 60 euroes just to play it but on sale its still bit expensive just for DDD.
+In DDD you play as Sora and Riku after they go trough all of KH2 to visit the 'sleeping worlds' Yeah its confusing and i can safely say for everyone who played this series up to this point they are easy to follow but DDD is where the story and all those jokes about this Narative being hard to follow come from.
+The sleeping worlds you visit are all new to KH properties, well minus Traverse town from KH1 that was greatly expanded there is Hunchback of Notre Dame, Fantasia [well part of it] The Tron sequel and few others, one thing that is different to these worlds compared to older games is that they are MASSIVE. Mostly in size rather than content, you do as much as in these world as you did in Kingdom Hearts 2 except you travel these stupid distances that never feel like real places but overly large levels, they look pretty but its a set of long corridors that you really only go trough once and don't feel like places you go all around. Stories are at least nice, they follow the movies while mixing up the usual KH characters, some plots are bit jumpy especelly with plot revelations later in game that just, hurt.
+The really good part is the gameplay, at least i enjoy it. It has the commands from Birth By Sleep and Re Coded but feel of the game to me is a bit more similar to KH2 with movement and combos. The commands are faster and better than in BBS since you can jump and activate them and not just stand still and die, so that is really cool. There is also this system called Flowmotion which allows you to dodge into a wall or pole and then spam attacks with massive damage, looks cool. Another thing you get is Dream Eaters, now i did not mention this but you fight new enemies called Nightmares, which you yourself can create and make Dream Eaters, which serve as your partners like Donald and Goofy do in 1 and 2. There sadly aren't true partners minus 1 very brief interaction at start of the game. Its kind of hard to tell what the Dream Eaters do, ill be honest i at times forget i actually have them. Most important thing they give you is stat boosts and abilities like Second Chance. But overall the combat is enjoyable.
+This game is also a bit tougher than most other KH games, at least with bosses, although compared to Birth By Sleep you can get some very nasty commands that can absolutely destroy your enemies so you do have options when it comes to approaching this game.
+One weird thing is that there is not lot of Final Fantasy in this game, in fact this time around you interact with characters from The World Ends With You, they are very nice and it even got me into actually playing the series, but its kind of weird without Final Fantasy stuff, which ultimately would then be completely just out of KH3.
+Really the worst thing about DDD to me is how the Plot... devolves, like really just goes of a cliff and its just, it could have been uh, better.
+Overall while the game is good, again you get a far better and CHEAPER deal from the previous collection, and even on sale which as i am writing this its 36 euroes, yeah that is bit too much.
+
+Oh right you get 2 other things, you get a movie some Backcover thing which explains some events BEFORE even Birth By Sleep which that was also a prequel, its based on mobile game or something but honestly, its very disjointed and akward its like the 2 movies in the 1.5 2.5 collection, its a bad movie and its a bad adaptation of a mobile game now shut down, you are better of reading a synopsis or watching a video about it to actually understand the plot relevance.
+And then you have Birth By Sleep a Fragm- Too long of a title. Its a prequel/demo/teaser for Kingdom Hearts 3 and, it feels more like a Final Final Final part to Birth By Sleep rather than, anything of worth. Its good but it does not make this collection worth. Honestly these 2 things are a really poor package deal, at least DDD is a full game but overall together they just don't give good enough content for the asking price.
+
+Does this review express a positive sentiment? Answer:",0,0.1066670910786209,-2.2380425930023193,0
+421193,"Review:
+Honestly, coul've been wayyy way better. It's just missing a couple fixes in some systems, like collisions and combat, they're just weird, but seems like these ain't coming any time ever. Here's what I mean:
+
+The combat system seems to reward a lot the player for using Sekiro-like deflections, which are basically parries. Enemies will always show like a danger symbol and that's the game telling you to press the parry button, if succesful you'll recieve no damage and also have the opportunity to perform a counter attack and maybe even stagger your enemy. As for someone whose favorite combat game is Sekiro, I was pretty interested in this game.
+
+The problem with this parry system is that parries are not consistent whatsoever, seems like they're only consistent from idle but dynamic cases like while moving or maybe while chaining and some other cases you kinda rely on luck. Also timings aren't consistent, you may see the danger symbol and that doesn't mean parry right away, is just maybe parry now, maybe later you'll figure it out, and I can kinda see why is that but, wouldn't it be better if you're consistent with the symbol-parry timing but just vary the animation-symbol timing? idk man it's just weird. Also there are cases, with certain enemies, where the danger symbol doesn't matter you just gotta predict when it'll show up, and yes, you can get that timing right by playing but that's just still weird, and is not like enemies animation are that useful either. 
+
+Anooother thing I found is that hitbox collision detection system is also kinda weird, and I think that's one of the reasons why parries are kinda messed up. And this not only affects parry system but also movement system, sometimes you just get straight up stuck out of nowhere while walking between edges, maybe you even go out of a platform (thing that shouldn't happen) and start levitating but without the ability to move, this never was a run ender for me but is pretty weird.
+
+I didn't play a lot of time but encountered all that above A LOT of times, and I mean a LOT, which got pretty annoying and frustating.
+
+Game concept is pretty interesting and fun, I loved the idea unfourtanely the game isn't polished and I don't think it'll ever be. The game is also pretty damn short, which is something that I love, games nowadays are eternal and I really appreciate a game that doesn't feel like a full on project to play it. Visuals are very beutiful and progression is fine, fun and dynamic.
+
+I'd recommend this game if on sale, definitely not at full price.
+
+Does this review express a positive sentiment? Answer:",0,0.09533009307135422,-2.350409746170044,0
